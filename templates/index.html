@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Milliy Taomlar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-orange-600 tracking-tight">🥘 SHIRIN TAOMLAR</h1>
+            <a href="{% url 'create' %}" class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-full font-medium transition duration-300 shadow-lg shadow-orange-200">
+                + Yangi qo'shish
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {% for t in taom %}
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 group">
+                <div class="relative">
+                    {% if t.image %}
+                        <img src="{{ t.image.url }}" class="w-full h-56 object-cover group-hover:scale-105 transition duration-500">
+                    {% else %}
+                        <div class="w-full h-56 bg-gray-200 flex items-center justify-center italic text-gray-400">Rasm yo'q</div>
+                    {% endif %}
+                    <span class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-orange-600 shadow-sm uppercase">
+                        {{ t.category }}
+                    </span>
+                </div>
+
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h2 class="text-xl font-bold text-gray-800">{{ t.name }}</h2>
+                        <span class="text-orange-600 font-bold text-lg">{{ t.price }} so'm</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4 line-clamp-2">{{ t.description }}</p>
+
+                    <div class="flex items-center justify-between border-t pt-4 space-x-2">
+                        <a href="{% url 'detail' t.id %}" class="text-gray-600 hover:text-orange-600 transition">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <div class="flex gap-2">
+                            <a href="{% url 'update' t.id %}" class="bg-blue-50 text-blue-600 p-2 rounded-lg hover:bg-blue-600 hover:text-white transition">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'delete' t.id %}" class="bg-red-50 text-red-600 p-2 rounded-lg hover:bg-red-600 hover:text-white transition">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
